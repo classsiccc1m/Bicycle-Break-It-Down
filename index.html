@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bicycle, Broken Down</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: one calm reading column, numbered sections, one diagram. */
+  :root {
+    --bg: #f3f6f7;
+    --surface: #ffffff;
+    --ink: #14212b;
+    --muted: #51616d;
+    --line: #d5dde2;
+    --accent: #0a6b8a;
+    --accent-soft: #dcedf3;
+    --warm: #c2570c;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1a21;
+      --surface: #16252f;
+      --ink: #e7eef2;
+      --muted: #9fb1bc;
+      --line: #2a3d49;
+      --accent: #5cc2e0;
+      --accent-soft: #17394a;
+      --warm: #f0924f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1a21;
+    --surface: #16252f;
+    --ink: #e7eef2;
+    --muted: #9fb1bc;
+    --line: #2a3d49;
+    --accent: #5cc2e0;
+    --accent-soft: #17394a;
+    --warm: #f0924f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { padding: 56px 0 28px; }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(34px, 7vw, 52px);
+    line-height: 1.1;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .lede { color: var(--muted); font-size: 19px; margin: 0; max-width: 60ch; }
+
+  nav.jump {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.jump .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.jump a {
+    flex: none;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  nav.jump a:hover { color: var(--ink); border-color: var(--line); }
+  nav.jump a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  section { padding: 44px 0 8px; scroll-margin-top: 56px; }
+  .num { font-family: var(--font-mono); font-size: 13px; color: var(--warm); margin: 0 0 6px; }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 16px; max-width: 65ch; }
+
+  .facts {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 24px 0 8px;
+  }
+  .facts h3 { font-size: 14px; font-family: var(--font-mono); font-weight: 500; color: var(--muted); margin: 0 0 10px; letter-spacing: 0.03em; }
+  .facts ol { margin: 0; padding-left: 22px; }
+  .facts li { margin-bottom: 8px; max-width: 62ch; }
+  .facts li:last-child { margin-bottom: 0; }
+
+  .timeline { display: grid; gap: 0; margin: 22px 0 8px; border-left: 2px solid var(--line); }
+  .timeline div { padding: 0 0 18px 18px; position: relative; }
+  .timeline div::before {
+    content: ""; position: absolute; left: -7px; top: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .yr { font-family: var(--font-mono); font-size: 14px; color: var(--accent); display: block; }
+  .timeline .what { display: block; max-width: 56ch; }
+
+  figure { margin: 24px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  figure svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 62ch; }
+  .svg-line { stroke: var(--ink); }
+  .svg-axis { stroke: var(--accent); }
+  .svg-text { fill: var(--ink); font-family: var(--font-body); font-size: 13px; }
+  .svg-accent-text { fill: var(--accent); font-family: var(--font-mono); font-size: 13px; }
+
+  .changes { display: grid; gap: 14px; margin-top: 18px; }
+  .change {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--warm);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .change h3 { font-size: 17px; margin: 0 0 4px; }
+  .change p { margin: 0; color: var(--muted); }
+
+  .sources { padding-bottom: 20px; }
+  .sources ul { padding-left: 20px; max-width: 62ch; }
+  .sources li { margin-bottom: 8px; }
+  .sources a { color: var(--accent); }
+  .note { font-size: 14px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 22px 0 48px; font-size: 14px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">BREAK IT DOWN / INNOVATION</p>
+    <h1>The Bicycle, Broken Down</h1>
+    <p class="lede">Two wheels, a chain and a frame. It looks simple, but it is one of the most efficient machines people have ever built, and scientists are still arguing about why it balances.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <div class="wrap">
+    <a href="#what">What it is</a>
+    <a href="#problem">The problem it solves</a>
+    <a href="#how">How it works</a>
+    <a href="#change">What I'd change</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="what">
+    <p class="num">01</p>
+    <h2>What it is</h2>
+    <p>A bicycle is a human-powered vehicle with two wheels in a line. The rider sits on the frame, pedals to turn the rear wheel through a chain, and steers with the handlebars. The design most people ride today comes from the 1880s, and it has barely changed since.</p>
+    <p>It took about seventy years to get there.</p>
+
+    <div class="timeline">
+      <div>
+        <span class="yr">1817</span>
+        <span class="what">Karl von Drais shows his "running machine" in Mannheim, Germany. It has two wheels but no pedals, so the rider pushes along with their feet.</span>
+      </div>
+      <div>
+        <span class="yr">1860s</span>
+        <span class="what">Pedals are added to the front wheel. The ride is so rough that people call it the "boneshaker."</span>
+      </div>
+      <div>
+        <span class="yr">1885</span>
+        <span class="what">The Rover safety bicycle arrives, with two equal-sized wheels, a chain drive and a tubular steel frame. This is the layout we still use.</span>
+      </div>
+    </div>
+
+    <div class="facts">
+      <h3>FIVE THINGS I LEARNED</h3>
+      <ol>
+        <li>The first bicycle, from 1817, had no pedals at all.</li>
+        <li>The modern layout (equal wheels, chain drive) is from 1885.</li>
+        <li>A bike can balance itself while rolling with nobody on it.</li>
+        <li>Textbook explanations of why it balances are incomplete.</li>
+        <li>A person on a bicycle uses less energy per kilometre than a person walking.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="problem">
+    <p class="num">02</p>
+    <h2>The problem it solves</h2>
+    <p>People are not very efficient travellers. Walking and running cost a lot of energy for the distance you cover, and you get tired fast. Before bicycles, going farther meant owning a horse or paying for a ride.</p>
+    <p>The bicycle fixes that. On flat ground you can coast between pedal strokes, and the wheels keep rolling instead of making you lift and drop your body with every step. Per kilometre, a person on a bike uses less energy than a person walking. Scientific American's updated efficiency chart puts a human on a bicycle among the most efficient travellers of any animal or machine.</p>
+    <p>So the problem it solves is simple: it lets an ordinary person go much farther, faster, for the same effort, with no fuel except food.</p>
+  </section>
+
+  <section id="how">
+    <p class="num">03</p>
+    <h2>How it works</h2>
+    <p><strong>Power.</strong> Your legs push the pedals, which turn a chain ring. The chain carries that motion to a smaller gear on the rear wheel, and the wheel pushes against the road. Gears let you keep your legs turning at a comfortable speed whether you are climbing or cruising.</p>
+    <p><strong>Balance.</strong> This is the interesting part. A common explanation says the spinning wheels act like gyroscopes and hold the bike upright. Researchers at Cornell and in the Netherlands built a bike that cancelled that effect with extra counter-spinning wheels, and it could still balance itself. Another part is <em>trail</em>: the front wheel touches the ground slightly behind the point where the steering axis hits the ground. When the bike leans, that offset steers the wheel into the lean, which brings it back under you, a bit like the wheels on a shopping cart. Even so, the Cornell team showed that neither gyro effect nor trail is strictly needed. How the mass is spread out matters too.</p>
+
+    <figure>
+      <svg viewBox="0 0 520 352" role="img" aria-label="Side view of a front wheel showing the steering axis meeting the ground ahead of where the tire touches it. The gap is called trail.">
+        <!-- ground -->
+        <line class="svg-line" x1="20" y1="300" x2="500" y2="300" stroke-width="2"/>
+        <!-- wheel -->
+        <circle class="svg-line" cx="300" cy="200" r="100" fill="none" stroke-width="5"/>
+        <circle class="svg-line" cx="300" cy="200" r="6" fill="var(--ink)"/>
+        <!-- fork / steering axis (tilted) -->
+        <line class="svg-axis" x1="370" y1="30" x2="236" y2="300" stroke-width="3" stroke-dasharray="8 6"/>
+        <!-- contact point -->
+        <circle cx="300" cy="300" r="6" fill="var(--warm)"/>
+        <!-- axis hits ground -->
+        <circle cx="236" cy="300" r="6" fill="var(--accent)"/>
+        <!-- trail bracket -->
+        <line x1="236" y1="316" x2="300" y2="316" stroke="var(--warm)" stroke-width="3"/>
+        <line x1="236" y1="310" x2="236" y2="322" stroke="var(--warm)" stroke-width="3"/>
+        <line x1="300" y1="310" x2="300" y2="322" stroke="var(--warm)" stroke-width="3"/>
+        <!-- labels -->
+        <text class="svg-accent-text" x="378" y="40">steering axis</text>
+        <text class="svg-text" x="40" y="284" text-anchor="start">axis meets ground</text>
+        <text class="svg-text" x="372" y="284" text-anchor="start">tire touches ground</text>
+        <text class="svg-text" x="268" y="342" text-anchor="middle" style="fill: var(--warm); font-family: var(--font-mono)">trail</text>
+        <!-- direction -->
+        <text class="svg-text" x="30" y="60">direction of travel</text>
+        <path d="M30 74 L110 74" stroke="var(--ink)" stroke-width="2" fill="none"/>
+        <path d="M30 74 L40 68 M30 74 L40 80" stroke="var(--ink)" stroke-width="2" fill="none"/>
+      </svg>
+      <figcaption>A simple sketch of trail, not to scale. The bike rolls left. The tire touches the ground behind the spot where the steering axis meets it, and that gap makes the wheel steer itself toward a lean.</figcaption>
+    </figure>
+
+    <p><strong>Efficiency.</strong> A bike turns pedal power into forward motion very well. Because a rider is not streamlined, a lot of the remaining effort goes into pushing air out of the way, which is why racing cyclists crouch low.</p>
+  </section>
+
+  <section id="change">
+    <p class="num">04</p>
+    <h2>What I'd change</h2>
+    <p>The bicycle itself is already hard to improve, so my changes are about the things that stop people from riding. These are my own ideas, not facts from the sources.</p>
+    <div class="changes">
+      <div class="change">
+        <h3>Safer streets, not a new bike</h3>
+        <p>The machine works. The weak link is sharing the road with cars. Protected bike lanes would do more for cycling than any new part.</p>
+      </div>
+      <div class="change">
+        <h3>Tires that cannot go flat</h3>
+        <p>A flat tire is the most common reason a ride ends early. I would push for airless or puncture-proof tires to become the normal choice, not a special one.</p>
+      </div>
+      <div class="change">
+        <h3>Better theft protection</h3>
+        <p>Many people stop riding after a bike is stolen. A lock that is both light and hard to defeat would keep more people cycling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" class="sources">
+    <p class="num">SOURCES</p>
+    <h2>Where I learned this</h2>
+    <ul>
+      <li><a href="https://spectrum.ieee.org/amp/it-took-the-bicycle-200-years-to-find-its-way-in-the-world-2650275627" target="_blank" rel="noopener">IEEE Spectrum: "It Took the Bicycle 200 Years to Find Its Way in the World"</a> for the history from 1817 to 1885.</li>
+      <li><a href="https://news.cornell.edu/node/270218" target="_blank" rel="noopener">Cornell Chronicle: "Researchers explain why bicycles balance themselves"</a> for how balance works and what the gyro and trail ideas get wrong.</li>
+      <li><a href="https://www.scientificamerican.com/article/a-human-on-a-bicycle-is-among-the-most-efficient-forms-of-travel-in-the/" target="_blank" rel="noopener">Scientific American: "A Classic Graphic Reveals Nature's Most Efficient Traveler"</a> for how efficient cycling is compared to walking and other animals.</li>
+    </ul>
+    <p class="note">Everything above is written in my own words. The "What I'd change" section is my opinion.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Made for the Break It Down quest.</div>
+</footer>
+</body>
+</html>
